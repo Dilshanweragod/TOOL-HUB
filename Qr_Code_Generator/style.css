@@ -1,0 +1,106 @@
+/* Override only layout conflicts with shared.css */
+body {
+    max-width: none !important;
+    height: auto !important;
+}
+
+section {
+    width: 100%;
+}
+
+input[type="color"] {
+    border: none;
+    width: 32%;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    padding: 2px !important;
+    margin-bottom: 0 !important;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: none; border-radius: 6px; }
+
+a { text-decoration: none; }
+
+.qr-text {
+    display: block;
+    width: 100%;
+    margin: 0.75rem 0 1rem;
+}
+
+#qr-code {
+    width: 100%;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    margin: 1.5rem 0;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+#qr-code img,
+#qr-code canvas {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 8px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.sizes {
+    width: 32%;
+    height: 40px;
+    border-radius: 8px;
+    padding: 0 0.5rem;
+    margin-bottom: 0 !important;
+}
+
+.action-container {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem !important;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    color: white !important;
+    margin-top: 0 !important;
+}
+
+.download.btn {
+    background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+}
+
+.share-btn {
+    background: linear-gradient(135deg, #a855f7, #ec4899) !important;
+    border: none !important;
+    width: auto !important;
+}
+
+.btn img {
+    width: 18px;
+    filter: invert(1);
+}

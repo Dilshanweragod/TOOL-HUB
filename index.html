@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolHub | Premium Utility Suite</title>
+    <meta name="description" content="A premium collection of web development and utility tools for everyday tasks.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="container">
+
+        <header>
+            <h1>ToolHub</h1>
+            <p class="subtitle">A curated suite of high-performance web utilities designed to streamline your workflow.</p>
+            <div class="search-container">
+                <i data-lucide="search"></i>
+                <input type="text" id="toolSearch" placeholder="Search for a tool..." onkeyup="filterTools()">
+            </div>
+        </header>
+
+
+        <main class="tools-grid">
+            <!-- Expense Tracker -->
+            <a href="ExpenseTrackerApp/index.html" class="tool-card">
+                <div>
+                    <div class="icon-wrapper">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <h3>Expense Tracker</h3>
+                    <p>Manage your finances with precision. Track spending, income, and budgets effortlessly.</p>
+                </div>
+                <div class="launch-btn">
+                    Launch Tool <i data-lucide="arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Password Generator -->
+            <a href="Password Generator/index.html" class="tool-card">
+                <div>
+                    <div class="icon-wrapper">
+                        <i data-lucide="key"></i>
+                    </div>
+                    <h3>Password Generator</h3>
+                    <p>Create cryptographically strong passwords with customizable security parameters.</p>
+                </div>
+                <div class="launch-btn">
+                    Launch Tool <i data-lucide="arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Password Strength Checker -->
+            <a href="PasswordStrengthChecker/index.html" class="tool-card">
+                <div>
+                    <div class="icon-wrapper">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3>Strength Checker</h3>
+                    <p>Analyze your password security against brute-force attacks and entropy standards.</p>
+                </div>
+                <div class="launch-btn">
+                    Launch Tool <i data-lucide="arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- QR Code Generator -->
+            <a href="Qr_Code_Generator/index.html" class="tool-card">
+                <div>
+                    <div class="icon-wrapper">
+                        <i data-lucide="qr-code"></i>
+                    </div>
+                    <h3>QR Generator</h3>
+                    <p>Generate high-resolution QR codes for URLs, text, or contact information.</p>
+                </div>
+                <div class="launch-btn">
+                    Launch Tool <i data-lucide="arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- ASCII Value Generator -->
+            <a href="ascii-value-generator/index.html" class="tool-card">
+                <div>
+                    <div class="icon-wrapper">
+                        <i data-lucide="binary"></i>
+                    </div>
+                    <h3>ASCII Generator</h3>
+                    <p>Instantly retrieve ASCII values for any character or keypress.</p>
+                </div>
+                <div class="launch-btn">
+                    Launch Tool <i data-lucide="arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Morse Code Generator -->
+            <a href="morse-code-generator/index.html" class="tool-card">
+                <div>
+                    <div class="icon-wrapper">
+                        <i data-lucide="radio"></i>
+                    </div>
+                    <h3>Morse Code</h3>
+                    <p>Encode and decode messages using the classic international telegraphy standard.</p>
+                </div>
+                <div class="launch-btn">
+                    Launch Tool <i data-lucide="arrow-right"></i>
+                </div>
+            </a>
+        </main>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        function filterTools() {
+            const input = document.getElementById('toolSearch');
+            const filter = input.value.toLowerCase();
+            const grid = document.querySelector('.tools-grid');
+            const cards = grid.getElementsByClassName('tool-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].getElementsByTagName('h3')[0];
+                const txtValue = title.textContent || title.innerText;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    cards[i].style.display = "";
+                    cards[i].style.animation = "fadeInUp 0.5s ease-out forwards";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+

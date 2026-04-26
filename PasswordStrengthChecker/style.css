@@ -1,0 +1,104 @@
+/* Override only what shared.css doesn't handle */
+.container {
+    position: relative;
+    padding-bottom: 5rem !important; /* extra space for strength bar */
+}
+
+.inputBox {
+    position: relative;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: stretch;
+}
+
+.inputBox input {
+    width: 100%;
+    padding-right: 80px !important;
+    margin-bottom: 0 !important;
+}
+
+.strengthMeter {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 0 0 24px 24px;
+    overflow: hidden;
+}
+
+.strengthMeter::before {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    transition: width 0.5s ease, background 0.5s ease;
+    border-radius: 4px;
+}
+
+.container.weak .strengthMeter::before {
+    width: 33%;
+    background: #f87171;
+    box-shadow: 0 0 10px #f87171;
+}
+
+.container.medium .strengthMeter::before {
+    width: 66%;
+    background: #fbbf24;
+    box-shadow: 0 0 10px #fbbf24;
+}
+
+.container.strong .strengthMeter::before {
+    width: 100%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+}
+
+.strength-label {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 1.5rem;
+    transition: color 0.3s;
+}
+
+.container.weak   .strength-label { color: #f87171; }
+.container.medium .strength-label { color: #fbbf24; }
+.container.strong .strength-label { color: #34d399; }
+
+.show {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 64px;
+    height: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: none;
+    border-radius: 0 12px 12px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+}
+
+.show::before {
+    content: 'Show';
+}
+
+.show.hide::before {
+    content: 'Hide';
+}
+
+.show:hover {
+    background: rgba(99,102,241,0.2);
+    color: white;
+}

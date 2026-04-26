@@ -1,0 +1,197 @@
+/* Password Generator – dark theme compatible overrides */
+a { text-decoration: none; }
+li { list-style: none; }
+
+/* Hide legacy header */
+header { display: none !important; }
+
+/* Outer layout */
+.password-section {
+    background: none !important;
+    width: 100%;
+}
+
+.password-section-container {
+    max-width: 100%;
+    padding: 0;
+}
+
+.password-section-container h1 {
+    display: none; /* hidden – shared.css h2 handles title */
+}
+
+/* Generator layout */
+.password-generator-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 0;
+}
+
+/* Generated password display */
+.password-container h2 {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    background: none !important;
+    -webkit-text-fill-color: #94a3b8 !important;
+    text-align: left !important;
+}
+
+.password {
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    padding: 1.25rem;
+    border-radius: 14px;
+    text-align: center;
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password h2 {
+    letter-spacing: 4px;
+    color: #e2e8f0 !important;
+    -webkit-text-fill-color: #e2e8f0 !important;
+    background: none !important;
+    word-wrap: break-word;
+    word-break: break-all;
+    font-size: 1.2rem !important;
+    text-align: center !important;
+    font-weight: 600;
+}
+
+/* Buttons row */
+.generator-btns {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0;
+}
+
+.generate-btn {
+    flex: 2;
+    font-size: 1rem !important;
+    padding: 0.9rem !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    width: auto !important;
+    margin-top: 0 !important;
+}
+
+.copy-btn {
+    flex: 1;
+    font-size: 0.95rem !important;
+    padding: 0.9rem !important;
+    border-radius: 12px !important;
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    color: white !important;
+    font-weight: 600;
+    cursor: pointer;
+    width: auto !important;
+    margin-top: 0 !important;
+    transition: background 0.2s;
+}
+
+.copy-btn:hover {
+    background: rgba(168, 85, 247, 0.2) !important;
+}
+
+.copy-text-alert {
+    color: #34d399;
+    font-size: 0.9rem;
+    text-align: center;
+    display: none;
+    margin-top: 0.25rem;
+}
+
+.show-copy-alert { display: block !important; }
+
+/* Customization section */
+.customization-section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    border-radius: 14px !important;
+    padding: 1.25rem;
+    margin: 0;
+    color: #e2e8f0;
+}
+
+.length-section {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.length-section label { padding: 0; }
+
+#rangevalue {
+    color: #a5b4fc;
+    font-weight: 700;
+    min-width: 2ch;
+}
+
+.num, .symbol {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+}
+
+label {
+    padding: 0 0.25rem !important;
+    color: #94a3b8 !important;
+}
+
+input[type=checkbox] {
+    transform: scale(1.4);
+    accent-color: #6366f1;
+    cursor: pointer;
+}
+
+#length {
+    flex: 1;
+    height: 6px;
+    border-radius: 5px;
+    accent-color: #6366f1;
+    background: rgba(99,102,241,0.3);
+    outline: none;
+    border: none !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    width: auto !important;
+}
+
+/* Footer credit */
+.pro {
+    text-align: center;
+    margin-top: 0.5rem;
+}
+.pro > p {
+    font-size: 0.85rem;
+    color: #475569;
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0;
+}
+.pro a {
+    color: #6366f1;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .generator-btns { flex-direction: column; }
+}

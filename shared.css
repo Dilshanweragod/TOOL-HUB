@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --bg-color: #050811;
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --accent-color: #6366f1;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ── TOOL PAGE BASE ── */
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-primary) !important;
+    min-height: 100vh;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5rem 1rem 2rem;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.08) 0%, transparent 50%) !important;
+}
+
+/* ── GLASSMORPHIC CARD ── */
+.container {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    backdrop-filter: blur(20px) !important;
+    padding: 2.5rem !important;
+    border-radius: 24px !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4) !important;
+    max-width: 520px !important;
+    width: 100% !important;
+}
+
+h1, h2 {
+    color: var(--text-primary) !important;
+    text-align: center !important;
+    margin-bottom: 1.75rem !important;
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ── INPUTS ── */
+input:not([type="checkbox"]):not([type="range"]):not([type="color"]),
+select,
+textarea {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--card-border) !important;
+    color: white !important;
+    padding: 0.9rem 1.1rem !important;
+    border-radius: 12px !important;
+    outline: none !important;
+    width: 100% !important;
+    font-size: 1rem !important;
+    margin-bottom: 1rem !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+input:not([type="checkbox"]):not([type="range"]):not([type="color"]):focus,
+select:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* ── BUTTONS ── */
+button {
+    background: var(--accent-gradient) !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.9rem 1.5rem !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease !important;
+    letter-spacing: 0.02em !important;
+}
+
+button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4) !important;
+    opacity: 0.95 !important;
+}
+
+button:active {
+    transform: translateY(0) !important;
+}
+
+/* ── LABELS ── */
+label {
+    color: var(--text-secondary) !important;
+    font-size: 0.9rem !important;
+    margin-bottom: 0.4rem !important;
+    display: block !important;
+}
+
+/* ── PARAGRAPHS / MSG ── */
+p, .msg {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+}
+
+/* ── TABLES (Expense Tracker) ── */
+table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 1rem !important;
+}
+
+table th {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: var(--text-primary) !important;
+    padding: 0.75rem !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    border-bottom: 1px solid var(--card-border) !important;
+}
+
+table td {
+    color: var(--text-secondary) !important;
+    padding: 0.75rem !important;
+    border-bottom: 1px solid rgba(255,255,255,0.04) !important;
+    font-size: 0.9rem !important;
+}
+
+table tr:hover td {
+    background: rgba(255,255,255,0.03) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ── BACK LINK ── */
+.back-link {
+    position: fixed;
+    top: 1.25rem;
+    left: 1.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+.back-link:hover {
+    color: white;
+    background: rgba(99, 102, 241, 0.2);
+    border-color: var(--accent-color);
+}
+
+/* ── RESULT DISPLAY PARAGRAPHS ── */
+#asciiValue, #errorText {
+    text-align: center !important;
+    margin-top: 1rem !important;
+    font-size: 1.1rem !important;
+    padding: 0.75rem !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,0.03) !important;
+}
+
+#asciiValue {
+    color: #a5b4fc !important;
+    font-weight: 600 !important;
+}
+
+#errorText {
+    color: #f87171 !important;
+}

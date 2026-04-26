@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morse Code Translator</title>
+    <link rel="stylesheet" href="../shared.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Back to Hub</a>
+    <div class="container">
+        <h2>Morse Code Translator</h2>
+        <label style="color:var(--text-secondary);margin-bottom:0.5rem;display:block;">Enter Text or Morse Code:</label>
+        <input type="text" id="text" placeholder="e.g. Hello World or .... . .-.. .-.. ---">
+        <button onclick="textToMorse()">Text → Morse</button>
+        <button onclick="morseToText()" style="margin-top:0.75rem;background:linear-gradient(135deg,#a855f7,#ec4899);">Morse → Text</button>
+        <div id="output" style="margin-top:1.5rem;color:#fff;font-size:1.4rem;word-break:break-all;min-height:3rem;text-align:center;padding:1rem;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.08);"></div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const morseCodeDict = {
+            'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.',
+            'F': '..-.', 'G': '--.', 'H': '....', 'I': '..', 'J': '.---',
+            'K': '-.-', 'L': '.-..', 'M': '--', 'N': '-.', 'O': '---',
+            'P': '.--.', 'Q': '--.-', 'R': '.-.', 'S': '...', 'T': '-',
+            'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-', 'Y': '-.--',
+            'Z': '--..',
+            '0': '-----', '1': '.----', '2': '..---', '3': '...--',
+            '4': '....-', '5': '.....', '6': '-....', '7': '--...',
+            '8': '---..', '9': '----.'
+        };
+
+        function textToMorse() {
+            const inputText = document.getElementById('text').value.toUpperCase();
+            const morseCode = [];
+            for (let char of inputText) {
+                if (char === ' ') {
+                    morseCode.push('   ');
+                } else if (morseCodeDict[char]) {
+                    morseCode.push(morseCodeDict[char]);
+                }
+            }
+            document.getElementById('output').textContent = morseCode.join(' ');
+        }
+
+        function morseToText() {
+            const inputMorse = document.getElementById('text').value;
+            const words = inputMorse.split('   ');
+            const text = [];
+            for (const word of words) {
+                const characters = word.split(' ');
+                const wordText = [];
+                for (const char of characters) {
+                    for (const key in morseCodeDict) {
+                        if (morseCodeDict[key] === char) {
+                            wordText.push(key);
+                            break;
+                        }
+                    }
+                }
+                text.push(wordText.join(''));
+            }
+            document.getElementById('output').textContent = text.join(' ');
+        }
+    </script>
+</body>
+</html>
